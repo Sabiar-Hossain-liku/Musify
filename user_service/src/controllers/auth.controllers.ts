@@ -4,6 +4,7 @@ import TryCatch from "../utils/TryCatch.js";
 import jwt from "jsonwebtoken";
 import { RegisterValidation } from "../Schemas/RegisterSchema.js";
 import { SigninValidation } from "../Schemas/SigninSchema.js";
+import type { AuthinticatedRequest } from "../middlwares/auth.middleware.js";
 
 export const registerUser = TryCatch(async (req, res) => {
   const ParsedDatawithSuccess = RegisterValidation.safeParse(req.body);
@@ -79,4 +80,9 @@ export const loginUser = TryCatch(async (req, res) => {
     token,
     user,
   });
+});
+
+export const myProfile = TryCatch(async (req: AuthinticatedRequest, res) => {
+  const user = req.user;
+  res.json(user);
 });
